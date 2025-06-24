@@ -23,7 +23,7 @@
       "buy_additional_indicator": "BB, MACD",
       "buy_fast_dema": "8",
       "buy_fib_level": "0.382",
-      "buy_rsi": 30,
+      "buy_rsi": 28,
       "buy_slow_ema": "89",
       "buy_stoch_osc": 34,
       "buy_swing_period": 48,
@@ -50,5 +50,5 @@
     }
   },
   "ft_stratparam_v": 1,
-  "export_time": "2025-06-24 09:26:31.071183+00:00"
+  "export_time": "2025-06-24 11:02:11.118569+00:00"
 }
