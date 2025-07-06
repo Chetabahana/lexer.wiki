@@ -183,14 +183,6 @@
             }
           },
           "buy": {
-            "buy_additional_indicator": {
-              "type": "CategoricalParameter",
-              "choices": [
-                "NONE"
-              ],
-              "default": "MACD, TTM",
-              "optimize": true
-            },
             "buy_fast_dema": {
               "type": "CategoricalParameter",
               "choices": [
@@ -199,7 +191,7 @@
                 "13",
                 "21"
               ],
-              "default": "5",
+              "default": "13",
               "optimize": true
             },
             "buy_fib_level": {
@@ -216,8 +208,8 @@
             "buy_rsi": {
               "type": "IntParameter",
               "low": 0,
-              "high": 70,
-              "default": 35,
+              "high": 90,
+              "default": 45,
               "optimize": true
             },
             "buy_slow_ema": {
@@ -228,28 +220,28 @@
                 "89",
                 "144"
               ],
-              "default": "55",
+              "default": "34",
               "optimize": true
             },
             "buy_stoch_osc": {
               "type": "IntParameter",
               "low": 0,
-              "high": 6,
-              "default": 3,
+              "high": 58,
+              "default": 29,
               "optimize": true
             },
             "buy_swing_period": {
               "type": "IntParameter",
-              "low": 37,
-              "high": 137,
-              "default": 87,
+              "low": 0,
+              "high": 100,
+              "default": 50,
               "optimize": true
             },
             "period": {
               "type": "IntParameter",
               "low": 0,
-              "high": 32,
-              "default": 16,
+              "high": 28,
+              "default": 14,
               "optimize": true
             },
             "smoothD": {
@@ -262,8 +254,16 @@
             "smoothK": {
               "type": "IntParameter",
               "low": 0,
-              "high": 6,
-              "default": 3,
+              "high": 4,
+              "default": 2,
+              "optimize": true
+            },
+            "buy_additional_indicator": {
+              "type": "CategoricalParameter",
+              "choices": [
+                "NONE"
+              ],
+              "default": "STOCHRSI, TTM",
               "optimize": true
             }
           },
