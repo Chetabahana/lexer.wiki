@@ -93,7 +93,7 @@
               "type": "IntParameter",
               "low": 1,
               "high": 40,
-              "default": 34,
+              "default": 559,
               "optimize": false
             },
             "roi_p1": {
@@ -108,29 +108,29 @@
               "type": "IntParameter",
               "low": 1,
               "high": 40,
-              "default": 19,
+              "default": 221,
               "optimize": false
             },
             "roi_p2": {
               "type": "DecimalParameter",
-              "low": 0.05,
-              "high": 0.061,
-              "default": 0.055,
-              "decimals": 3,
+              "low": 0.0432,
+              "high": 0.0528,
+              "default": 0.048,
+              "decimals": 4,
               "optimize": true
             },
             "roi_t3": {
               "type": "IntParameter",
               "low": 1,
               "high": 40,
-              "default": 8,
+              "default": 73,
               "optimize": false
             },
             "roi_p3": {
               "type": "DecimalParameter",
-              "low": 0.13,
-              "high": 0.158,
-              "default": 0.144,
+              "low": 0.109,
+              "high": 0.133,
+              "default": 0.121,
               "decimals": 3,
               "optimize": true
             }
@@ -183,6 +183,14 @@
             }
           },
           "buy": {
+            "buy_additional_indicator": {
+              "type": "CategoricalParameter",
+              "choices": [
+                "NONE"
+              ],
+              "default": "STOCHRSI",
+              "optimize": true
+            },
             "buy_fast_dema": {
               "type": "CategoricalParameter",
               "choices": [
@@ -202,14 +210,14 @@
                 "0.618",
                 "0.786"
               ],
-              "default": "0.618",
+              "default": "0.382",
               "optimize": true
             },
             "buy_rsi": {
               "type": "IntParameter",
               "low": 0,
-              "high": 90,
-              "default": 45,
+              "high": 32,
+              "default": 16,
               "optimize": true
             },
             "buy_slow_ema": {
@@ -220,50 +228,42 @@
                 "89",
                 "144"
               ],
-              "default": "34",
+              "default": "89",
               "optimize": true
             },
             "buy_stoch_osc": {
               "type": "IntParameter",
               "low": 0,
-              "high": 58,
-              "default": 29,
+              "high": 14,
+              "default": 7,
               "optimize": true
             },
             "buy_swing_period": {
               "type": "IntParameter",
-              "low": 0,
-              "high": 100,
-              "default": 50,
+              "low": 36,
+              "high": 136,
+              "default": 86,
               "optimize": true
             },
             "period": {
               "type": "IntParameter",
               "low": 0,
-              "high": 28,
-              "default": 14,
+              "high": 20,
+              "default": 10,
               "optimize": true
             },
             "smoothD": {
               "type": "IntParameter",
               "low": 0,
-              "high": 6,
-              "default": 3,
+              "high": 10,
+              "default": 5,
               "optimize": true
             },
             "smoothK": {
               "type": "IntParameter",
               "low": 0,
-              "high": 4,
-              "default": 2,
-              "optimize": true
-            },
-            "buy_additional_indicator": {
-              "type": "CategoricalParameter",
-              "choices": [
-                "NONE"
-              ],
-              "default": "STOCHRSI, TTM",
+              "high": 6,
+              "default": 3,
               "optimize": true
             }
           },
