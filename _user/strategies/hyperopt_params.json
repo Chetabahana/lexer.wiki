@@ -332,14 +332,6 @@
               }
             },
             "buy": {
-              "buy_additional_indicator": {
-                "type": "CategoricalParameter",
-                "choices": [
-                  "NONE"
-                ],
-                "default": "STOCHRSI",
-                "optimize": true
-              },
               "buy_fast_dema": {
                 "type": "CategoricalParameter",
                 "choices": [
@@ -413,6 +405,14 @@
                 "low": 0,
                 "high": 6,
                 "default": 3,
+                "optimize": true
+              },
+              "buy_additional_indicator": {
+                "type": "CategoricalParameter",
+                "choices": [
+                  "NONE"
+                ],
+                "default": "MACD",
                 "optimize": true
               }
             },
