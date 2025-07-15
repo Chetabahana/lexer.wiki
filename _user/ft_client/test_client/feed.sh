@@ -213,13 +213,23 @@ calculate_score() {
   if (( $(echo "$sortino > 1.0" | bc -l) )); then
     bonus=$(echo "$bonus + 2" | bc)
   fi
-
-  # ❗ Negative Sortino Penalty
   if (( $(echo "$sortino < 0" | bc -l) )); then
     bonus=$(echo "$bonus - 3" | bc)
   fi
 
   SCORE=$(echo "$winrate_score + $profit_mean_score + $profit_total_score + $cagr_score + $expectancy_score + $drawdown_score + $trade_score + $bonus" | bc -l)
+
+  # 🔻 Apply penalties for low trade count
+  if (( $(echo "$trades < 3" | bc -l) )); then
+    SCORE=0
+  elif (( $(echo "$trades < 10" | bc -l) )); then
+    SCORE=$(echo "$SCORE * 0.25" | bc -l)
+  elif (( $(echo "$trades < 20" | bc -l) )); then
+    SCORE=$(echo "$SCORE * 0.5" | bc -l)
+  elif (( $(echo "$trades < 30" | bc -l) )); then
+    SCORE=$(echo "$SCORE * 0.75" | bc -l)
+  fi
+
   SCORE=$(printf "%.2f" "$SCORE")
 
   echo ""
@@ -306,11 +316,12 @@ else
   fi
   
   OLD_SCORE=$SCORE
-  if [[ "$OLD_SCORE" != "100" ]]; then
-    gh variable set SCORE --body "${SCORE}"
-  else
-    [[ "$GITHUB_JOB" == "lexering" ]] && gh workflow run "main.yml"
-    exit 1
+  if [[ "$GITHUB_JOB" == "lexering" ]]; then
+    if [[ "$OLD_SCORE" == "100" ]]; then
+      gh workflow run "main.yml" && exit 1
+    else
+      gh variable set SCORE --body "${SCORE}"
+    fi
   fi
 
   echo -e "\n$hr\nRUN HYPEROPT\n$hr"

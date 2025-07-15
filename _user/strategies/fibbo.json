@@ -2,7 +2,7 @@
   "strategy_name": "fibbo",
   "params": {
     "stoploss": {
-      "stoploss": -0.272
+      "stoploss": -0.187
     },
     "trailing": {
       "trailing_stop": true,
@@ -16,21 +16,21 @@
     "buy": {
       "buy_additional_indicator": "MACD, TTM",
       "buy_fast_dema": "8",
-      "buy_fib_level": "0.382",
-      "buy_rsi": 68,
-      "buy_slow_ema": "89",
+      "buy_fib_level": "0.786",
+      "buy_rsi": 43,
+      "buy_slow_ema": "144",
       "buy_stoch_osc": 40,
-      "buy_swing_period": 83,
-      "period": 16,
-      "smoothD": 7,
+      "buy_swing_period": 38,
+      "period": 19,
+      "smoothD": 0,
       "smoothK": 4
     },
     "sell": {
-      "sell_additional_indicator": "MACD, TTM",
-      "sell_fib_level": "0.382",
-      "sell_rsi": 197,
-      "sell_rsi_threshold": 32,
-      "sell_stoch_osc": 3
+      "sell_additional_indicator": "FIBBO",
+      "sell_fib_level": "0.236",
+      "sell_rsi": 195,
+      "sell_rsi_threshold": 226,
+      "sell_stoch_osc": 32
     },
     "protection": {
       "cooldown_lookback": 0,
@@ -45,11 +45,11 @@
     },
     "roi": {
       "0": 0.074,
-      "2": 0.034,
-      "11": 0.009,
-      "27": 0
+      "2": 0.041,
+      "14": 0.014,
+      "37": 0
     }
   },
   "ft_stratparam_v": 1,
-  "export_time": "2025-07-14 14:07:19.557037+00:00"
+  "export_time": "2025-07-15 08:44:56.706870+00:00"
 }
